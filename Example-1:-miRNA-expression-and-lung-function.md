@@ -109,24 +109,24 @@
 
 >Prepare the dependent variable, independent variables (genomic data + phenotype data), and ID variable.
 
-    y.vect<-DATA$FEV1      ### Extract dependent variable
-    id.vect<-DATA$SID      ### Extract subjuect id variable to indicate repeated measures
-    M<-as.matrix(DATA[,3:168])        ### Extract genomic data matrix (row=samples, column=miRNA probes)
-    COV<-as.matrix(DATA[,170:179])    ### Extract covariate data matrix
+    y.vect<-DATA$FEV1              # Extract dependent variable
+    id.vect<-DATA$SID              # Extract subjuect id variable to indicate repeated measures
+    M<-as.matrix(DATA[,3:168])     # Extract genomic data matrix (row=samples, column=miRNA probes)
+    COV<-as.matrix(DATA[,170:179]) # Extract covariate data matrix
 
 >Please note that every sample/participant must have nonmissing and same times of repeated measurement.
 
-    n=120   ### Sample Size
-    m=2     ### Repeated measurement times
+    n=120   # Sample Size
+    m=2     # Repeated measurement times
 
-    PS_LMM<-read.csv("PS_LMM.csv")   ### Import LMM prescreening results (LMM-based PGS)
-    PS_GEE<-read.csv("PS_GEE.csv")   ### Import GEE prescreening results (GEE-based PGS)
+    PS_LMM<-read.csv("PS_LMM.csv")   # Import LMM prescreening results (LMM-based PGS)
+    PS_GEE<-read.csv("PS_GEE.csv")   # Import GEE prescreening results (GEE-based PGS)
 
 >For illustration, we use LMM pre-ranking results. You can try GEE.
 
     PS = PS_LMM
-    (Pm.vect<-c(seq(10,160,10),166))    ### Initiate Pm sequence: Number of top ranking biomarkers
-    (lam.vect<-seq(0.02, 0.5, 0.02))      ### Initiate lambda sequence: Penalty parameter of PGEE
+    (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking biomarkers
+    (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
 >If your computer have multiple core, it is recommended to enable parallel option.
 
