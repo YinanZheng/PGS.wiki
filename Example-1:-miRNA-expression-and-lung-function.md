@@ -84,7 +84,7 @@
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
-    (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking biomarkers
+    (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
 >If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish.
@@ -103,4 +103,4 @@
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example1%20Plot.png)
 
-`The plus signs indicate the best model under the specified combination of Pm and lambda. The yellow bigger plus sign represent the best model overall. You need to make sure no plus sign appear in the left and right margin, which suggest that you may need to try larger/smaller lambda.
+`The plus signs indicate the best model under the specified combination of Pm and lambda. The yellow bigger plus sign represent the best model overall. You need to make sure no plus sign appear in the left and right margin, which suggest that you may need to try larger/smaller lambda.`
