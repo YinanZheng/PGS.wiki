@@ -122,16 +122,24 @@
     PS_LMM<-read.csv("PS_LMM.csv")   # Import LMM prescreening results (LMM-based PGS)
     PS_GEE<-read.csv("PS_GEE.csv")   # Import GEE prescreening results (GEE-based PGS)
 
->For illustration, we use LMM pre-ranking results. You can try GEE.
+>For illustration, we use LMM pre-ranking results. You can also try GEE.
 
     PS = PS_LMM
     (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking biomarkers
     (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple core, it is recommended to enable parallel option.
+>If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish.
 
     PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, n, m, seed=1, parallel = TRUE)
+
+>Display the estimation results.
+
+    PGSfit$coefficients
 
 ###4. Plot the cross-validation error grid
 
     plotGrid(PGSfit)
+
+>You should be be able to see a plot like this:
+
+![](https://github.com/YinanZheng/PGS/blob/master/image/Example1%20Plot.png)
