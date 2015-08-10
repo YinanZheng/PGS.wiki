@@ -1,6 +1,6 @@
 # **PGS**
 
-This is a R package for penalized GEE model with grid search (Zheng, Bioinformatic, 2014). This model is designed for association study of high-dimensional genomic data with repeated (>=2) measures. The outcome should be continuous variables.
+This is a R package for penalized GEE model with grid search ([Zheng et al., Bioinformatics, 2014)](http://www.ncbi.nlm.nih.gov/pubmed/24947752)). This model is designed for association study of high-dimensional genomic data with repeated (>=2) measures. The outcome should be continuous variables.
 
 ## Function list
 
