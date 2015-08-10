@@ -14,6 +14,6 @@ This is a R package for penalized GEE model with grid search (Zheng, Bioinformat
 
 ##Working examples
 
-[Example 1: Micro RNA expression and lung function](https://github.com/YinanZheng/PGS/wiki/Example-1:-miRNA-expression-and-lung-function)
+[Example 1: Micro RNA expression and lung function (high-dimensional scenario)](https://github.com/YinanZheng/PGS/wiki/Example-1:-miRNA-expression-and-lung-function)
 
-Example 2: Simulation data (coming soon)
+Example 2: Simulation data (ultra-high dimensional scenario) (coming soon)
