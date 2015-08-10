@@ -12,8 +12,8 @@ This is a R package for penalized GEE model with grid search (Zheng, Bioinformat
 
 **prGEE**: Pre-rank genomic marks using generalized estimation equation method (GEE).
 
-##Working example
+##Working examples
 
 [Example 1: Micro RNA expression and lung function](https://github.com/YinanZheng/PGS/wiki/Example-1:-miRNA-expression-and-lung-function)
 
-Example 2: simulation data
+Example 2: Simulation data (coming soon)
