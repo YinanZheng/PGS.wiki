@@ -80,7 +80,7 @@
 
 >For illustration, we use LMM pre-ranking results. You can also try GEE.
 
-    PS = PS_LMM
+    PS = prerank_LMM
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
