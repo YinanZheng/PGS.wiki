@@ -12,6 +12,20 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 **prGEE**: Pre-rank genomic marks using generalized estimation equation method (GEE).
 
+##Install package
+
+>Install package "Rcpp" and "RcppArmadillo":
+
+    install.packages("Rcpp","RcppArmadillo")
+
+>Please make sure the Rcpp version is >= 0.11.6
+
+    packageVersion("Rcpp")
+
+>Install PGS package from source:
+
+
+
 ##Working examples
 
 [Example 1: Micro RNA expression and lung function (high-dimensional scenario)](https://github.com/YinanZheng/PGS/wiki/Example-1:-miRNA-expression-and-lung-function)
