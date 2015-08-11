@@ -4,9 +4,8 @@
 
     setwd("Your Working Directory")
 
->Install and Load PGS package:
+>Load PGS package:
 
-    install.packages("PGS_1.0.tar.gz",repos = NULL,type="source")
     library(PGS)
 
 >Load the sample data:
