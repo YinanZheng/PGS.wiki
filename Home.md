@@ -22,7 +22,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
     packageVersion("Rcpp")
 
->Install PGS package from source. Download current version here:
+>Install PGS package from source. Download current version [HERE](https://github.com/YinanZheng/PGS/releases/download/PGS_v0.1/PGS_0.1.tar.gz):
 
     install.packages("PGS_0.1.tar.gz",repos = NULL,type="source")
 
