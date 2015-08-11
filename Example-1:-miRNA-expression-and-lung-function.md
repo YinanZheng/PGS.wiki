@@ -19,19 +19,17 @@
 
     head(mirna)
 
-`"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant has two measurement with 2 weeks apart. The miRNA expression data has been normalized across sample.`
+`"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample.`
 
     head(pheno)
 
 `"pheno" dataset contains phenotype/clinical information of the 120 participants'`
 
-`FEV1: Forced expiratory volume in 1 second. This is one measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables with lower case column names are potential confounders that we would like to adjust for.`
+`FEV1: Forced expiratory volume in 1 second. This is the measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for.`
 
-`In this example data, the ID is "SID" column, the "WD" column indicates the examination day.`
+`In this example data, the subject ID is the "SID" column, the "WD" column indicates the two examination days.`
 
-`Rows represent observation/record/measurement of each sample; Columns represent variables/biomarkers/predictors.`
-
-`It is **NOT** necessary to scale the data.`
+`It is **NOT** necessary to scale the data, since we want to maintain the interpretability of the results.`
 
 >Merge mirna and pheno dataset:
 
@@ -51,7 +49,7 @@
 
 `First we need to determine the rank of the biomarkers. This can be done by various ways. For example, rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.`
 
-`In the example we used site-by-site testing. To account for repeated measures, you can use either Generalized Estimation Equation (GEE) method or Linear Mixed-effect Model (LMM)`
+`In this example we used site-by-site testing, which is also recommended. To account for repeated measures, we can use either Generalized Estimation Equation (GEE) method or Linear Mixed-effect Model (LMM).`
 
 >Prepare the data:
 
@@ -68,14 +66,16 @@
 
     prerank_GEE = prGEE(y.vect, id.vect, M, COV)
 
-`You don't have to worry about the factor variables involved in model fitting. The function has created dummy variables for you, as long as you make them in "factor" class before you insert them in the function.
+`You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
 ###3. Run PGS
 
->Please note that every sample/participant must have nonmissing and same times of repeated measurement.
+>Please note that every sample/participant must have nonmissing and time same times of repeated measurement:
 
     n=120   # Sample Size
     m=2     # Repeated measurement times
+
+`If there are missing values, you have to drop them or impute them.`
 
 >For illustration, we use LMM pre-ranking results. You can also try GEE.
 
@@ -93,6 +93,8 @@
 >Display the estimation results.
 
     PGSfit$coefficients
+
+`It is recommended to use a more stringent p-value cutoff, e.g. 0.01, to define significant association.`
 
 ###4. Plot the cross-validation error grid
 
