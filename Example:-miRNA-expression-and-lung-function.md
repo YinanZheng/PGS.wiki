@@ -86,7 +86,7 @@
     (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish.
+>If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish (10-20 minutes).
 
     PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, n, m, seed=1, parallel = TRUE)
 
@@ -94,7 +94,7 @@
 
     PGSfit$coefficients
 
-`It is recommended to use a more stringent p-value cutoff, e.g. 0.01, to define significant association.`
+`You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with estimates > 0.001`
 
 ###4. Plot the cross-validation error grid
 
