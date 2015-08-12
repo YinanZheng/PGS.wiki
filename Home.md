@@ -4,17 +4,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 ##Install PGS R package
 
->Install package "Rcpp" and "RcppArmadillo":
-
-    install.packages(c("Rcpp", "RcppArmadillo"))
-
->Please make sure the Rcpp version is >= 0.11.6:
-
-    packageVersion("Rcpp")
-
->Install PGS package from source:
-
-    install.packages("https://github.com/YinanZheng/PGS/releases/download/PGS_v0.0.3/PGS_0.0.3.tar.gz", repos = NULL, type="source")
+(Editing)
 
 ##Working examples
 
