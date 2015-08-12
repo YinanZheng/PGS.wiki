@@ -2,19 +2,19 @@
 
 This is a R package for penalized GEE model with grid search ([Zheng et al., Bioinformatics, 2014](http://www.ncbi.nlm.nih.gov/pubmed/24947752)). This package is designed for association study of high-dimensional/ultra-high dimensional genomic data (SNP, methylation, RNA expression, etc.) with repeated (>=2) measures. The outcome should be a continuous variable.
 
-##Install package
+##Install PGS R package
 
 >Install package "Rcpp" and "RcppArmadillo":
 
     install.packages(c("Rcpp", "RcppArmadillo"))
 
->Please make sure the Rcpp version is >= 0.11.6
+>Please make sure the Rcpp version is >= 0.11.6:
 
     packageVersion("Rcpp")
 
->Install PGS package from source. Click [HERE](https://github.com/YinanZheng/PGS/releases/download/PGS_v0.0.3/PGS_0.0.3.tar.gz) to download the current version (v0.0.3):
+>Install PGS package from source:
 
-    install.packages("PGS_0.0.3.tar.gz", repos = NULL, type = "source")
+    install.packages("https://github.com/YinanZheng/PGS/releases/download/PGS_v0.0.3/PGS_0.0.3.tar.gz", repos = NULL, type="source")
 
 ##Working examples
 
