@@ -18,7 +18,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 ##Working examples
 
-[Example: Micro RNA expression and lung function](https://github.com/YinanZheng/PGS/wiki/Example-1:-miRNA-expression-and-lung-function)
+[Example: Micro RNA expression and lung function](https://github.com/YinanZheng/PGS/wiki/Example:-miRNA-expression-and-lung-function)
 
 ## Function list
 
