@@ -92,9 +92,12 @@
 
 >Display the estimation results.
 
-    PGSfit$coefficients
+    (est <- PGSfit$coefficients)
 
-`You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with estimates > 0.001`
+>You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with absolute estimates > 0.001`
+
+    subset(est, P < 0.05)
+    subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
 ###4. Plot the cross-validation error grid
 
