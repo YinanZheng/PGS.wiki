@@ -102,6 +102,6 @@
 
 >You should be be able to see a plot like this:
 
-![](https://github.com/YinanZheng/PGS/blob/master/image/Example1%20Plot.png)
+![](https://github.com/YinanZheng/PGS/blob/master/image/Example%20Plot.png)
 
 `The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The plus signs indicate the best model under the specified combination of Pm and lambda. The yellow bigger plus sign represent the best model overall. You need to make sure no plus sign appear in the left and right margin, which suggest that you may need to try larger/smaller lambda.`
