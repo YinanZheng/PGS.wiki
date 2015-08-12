@@ -60,11 +60,11 @@
 
 >Site-by-site pre-ranking using LMM:
 
-    prerank_LMM = prLMM(y.vect, id.vect, M, COV)
+    prerank_LMM = preRank(y.vect, id.vect, M, COV, method = "LMM", parallel = T, write = T)
 
 >Site-by-site pre-ranking using GEE:
 
-    prerank_GEE = prGEE(y.vect, id.vect, M, COV)
+    prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE", parallel = T, write = T)
 
 `You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
