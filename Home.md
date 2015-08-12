@@ -26,6 +26,4 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 **plotGrid**: Plot cross-validation error grid
 
-**prLMM**: Pre-rank genomic marks using linear mixed-effect model (LMM).
-
-**prGEE**: Pre-rank genomic marks using generalized estimation equation method (GEE).
+**preRank**: Pre-rank genomic marks. Currently this function enables linear mixed-effect model (LMM) and generalized estimation equation (GEE) method.
