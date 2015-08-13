@@ -13,23 +13,23 @@
     data(mirna)
     data(pheno)
 
-`Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be connected by some identifiers such as subject id/sample id. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)`
+Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be connected by some identifiers such as subject id/sample id. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)
 
 >Take a look at the data:
 
     head(mirna)
 
-`"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample.`
+"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample.
 
     head(pheno)
 
-`"pheno" dataset contains phenotype/clinical information of the 120 participants'`
+"pheno" dataset contains phenotype/clinical information of the 120 participants'
 
-`FEV1: Forced expiratory volume in 1 second. This is the measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for.`
+FEV1: Forced expiratory volume in 1 second. This is the measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for.
 
-`In this example data, the subject ID is the "SID" column, the "WD" column indicates the two examination days.`
+In this example data, the subject ID is the "SID" column, the "WD" column indicates the two examination days.
 
-`It is **NOT** necessary to scale the data, since we want to maintain the interpretability of the results.`
+It is **NOT** necessary to scale the data, since we want to maintain the interpretability of the results.
 
 >Merge mirna and pheno dataset:
 
@@ -47,9 +47,9 @@
 
 ### 2. Pre-rank the genomic markers
 
-`First we need to determine the rank of the biomarkers. This can be done by various ways. For example, rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.`
+First we need to determine the rank of the biomarkers. This can be done by various ways. For example, rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
 
-`In this example we used site-by-site testing, which is also recommended. To account for repeated measures, we can use either Generalized Estimation Equation (GEE) method or Linear Mixed-effect Model (LMM).`
+In this example we used site-by-site testing, which is also recommended. To account for repeated measures, we can use either Generalized Estimation Equation (GEE) method or Linear Mixed-effect Model (LMM).
 
 >Prepare the data:
 
@@ -66,7 +66,7 @@
 
     prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE", parallel = T, write = T)
 
-`You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
+You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
 ###3. Run PGS
 
@@ -75,7 +75,7 @@
     n=120   # Sample Size
     m=2     # Repeated measurement times
 
-`If there are missing values, you have to drop them or impute them.`
+If there are missing values, you have to drop them or impute them.
 
 >For illustration, we use LMM pre-ranking results. You can also try GEE.
 
