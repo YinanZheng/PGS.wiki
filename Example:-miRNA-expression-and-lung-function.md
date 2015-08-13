@@ -107,4 +107,4 @@ If there are missing values, you have to drop them or impute them.
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example%20Plot.png)
 
-`The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The smaller white plus signs indicate the best model under the Pm. The bigger yellow plus sign represent the best model overall. You need to make sure no plus sign appear at the leftmost or rightmost margin, which suggest that you may need to try larger/smaller lambda.`
+The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The smaller white plus signs indicate the best model under the Pm. The bigger yellow plus sign represent the best model overall. You need to make sure no plus sign appear at the leftmost or rightmost margin, which suggest that you may need to try larger/smaller lambda.
