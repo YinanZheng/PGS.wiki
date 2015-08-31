@@ -72,9 +72,9 @@ You don't have to worry about the factor variables involved in model fitting. Th
 
 >Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
 
->We use LMM pre-ranking results for illustration. You can also try GEE. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the genomic dataset.
+>We use LMM pre-ranking results for illustration. You can also try GEE. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
 
-    PS = rownames(prerank_LMM)
+    preRank.vect = rownames(prerank_LMM)
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
@@ -83,7 +83,7 @@ You don't have to worry about the factor variables involved in model fitting. Th
 
 >If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (10-20 minutes).
 
-    PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, seed = 1, parallel = TRUE)
+    PGSfit = PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 1, parallel = TRUE)
 
 >Display the estimation results.
 
