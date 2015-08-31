@@ -47,9 +47,9 @@ It is **NOT** necessary to scale the data, since we want to maintain the interpr
 
 ### 2. Pre-rank the genomic markers
 
-First we need to determine the rank of the biomarkers. This can be done by various ways. For example, rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
+First we need to determine the rank of the biomarkers. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
 
-In this example we used site-by-site testing, which is also recommended. To account for repeated measures, we can use either Generalized Estimation Equation (GEE) method or Linear Mixed-effect Model (LMM).
+In this example we used site-by-site testing, which is also recommended to produce more meaningful results in the end. To account for repeated measures, we can use either Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
 
 >Prepare the data:
 
@@ -70,9 +70,9 @@ You don't have to worry about the factor variables involved in model fitting. Th
 
 ###3. Run PGS
 
->Please note that every sample/participant must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
+>Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
 
->We use LMM pre-ranking results for illustration. You can also try GEE.
+>We use LMM pre-ranking results for illustration. You can also try GEE. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the genomic dataset.
 
     PS = rownames(prerank_LMM)
 
@@ -81,7 +81,7 @@ You don't have to worry about the factor variables involved in model fitting. Th
     (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish (10-20 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (10-20 minutes).
 
     PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, seed = 1, parallel = TRUE)
 
