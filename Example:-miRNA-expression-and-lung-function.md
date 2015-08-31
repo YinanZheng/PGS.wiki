@@ -53,10 +53,10 @@ In this example we used site-by-site testing, which is also recommended to produ
 
 >Prepare the data:
 
-    y.vect<-DATA$FEV1              ### Extract dependent variable
-    id.vect<-DATA$SID              ### Extract subjuect id variable to indicate repeated measures
-    M<-DATA[,3:168]                ### Extract microRNA data matrix (row=samples, column=miRNA probes)
-    COV<-DATA[,170:179]            ### Extract covariate data matrix
+    y.vect<-DATA$FEV1       ### Extract dependent variable
+    id.vect<-DATA$SID       ### Extract subjuect id variable to indicate repeated measures
+    M<-DATA[,3:168]         ### Extract microRNA data matrix (row=samples, column=miRNA probes)
+    COV<-DATA[,170:179]     ### Extract covariate data matrix
 
 >Site-by-site pre-ranking using LMM:
 
