@@ -19,7 +19,7 @@ Usually you will have two sets of data at hand: one phenotype/clinical data, one
 
     head(mirna)
 
-"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample.
+"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample. It is always required to normalize genomic data before conducting PGS.
 
     head(pheno)
 
@@ -70,16 +70,11 @@ You don't have to worry about the factor variables involved in model fitting. Th
 
 ###3. Run PGS
 
->Please note that every sample/participant must have nonmissing and time same times of repeated measurement:
+>Please note that every sample/participant must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
 
-    n=120   # Sample Size
-    m=2     # Repeated measurement times
+>We use LMM pre-ranking results for illustration. You can also try GEE.
 
-If there are missing values, you have to drop them or impute them.
-
->For illustration, we use LMM pre-ranking results. You can also try GEE.
-
-    PS = prerank_LMM
+    PS = rownames(prerank_LMM)
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
@@ -88,13 +83,13 @@ If there are missing values, you have to drop them or impute them.
 
 >If your computer have multiple core, it is recommended to enable parallel option. This step takes a while to finish (10-20 minutes).
 
-    PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, n, m, seed=1, parallel = TRUE)
+    PGSfit = PGS(y.vect, id.vect, M, COV, PS, Pm.vect, lam.vect, seed = 1, parallel = TRUE)
 
 >Display the estimation results.
 
     (est <- PGSfit$coefficients)
 
->You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with absolute estimates > 0.001`
+>You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with absolute estimates > 0.001
 
     subset(est, P < 0.05)
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
