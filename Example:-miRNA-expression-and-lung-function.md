@@ -81,9 +81,9 @@ You don't have to worry about the factor variables involved in model fitting. Th
     (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (10-20 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (5-15 minutes).
 
-    PGSfit = PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 1, parallel = TRUE)
+    PGSfit = PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
 
 >Display the estimation results.
 
