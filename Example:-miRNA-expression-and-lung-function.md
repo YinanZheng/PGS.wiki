@@ -103,7 +103,7 @@ If you just want to fit crude model without adjusting any covariates, just drop 
     (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect <- seq(0.02, 0.3, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (5-15 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
 
     PGSfit <- PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
 
@@ -115,7 +115,7 @@ If you just want to fit crude model without adjusting any covariates, just drop 
 
     subset(est, P < 0.05)
 
->Because PGS will not throw away non-contributive marks but with return very small coefficients, from prediction point of view, you can further select predictors with absolute coefficients > 0.001.
+>Because PGS will not throw away non-contributive marks but with return very small coefficients, you can further select predictors with absolute coefficients > 0.001.
 
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
@@ -127,4 +127,4 @@ If you just want to fit crude model without adjusting any covariates, just drop 
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example%20Plot.png)
 
-The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The smaller white plus signs indicate the best model under the Pm. The bigger yellow plus sign represent the best model overall. You need to make sure no plus sign appear at the leftmost or rightmost margin.
+The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The smaller white plus signs indicate the best model under the Pm. The bigger yellow plus sign represents the combination of lambda and number of top miRNAs of the best model you just got (PGSfit). If there is any plus sign appears at the leftmost or rightmost margin, you need to consider include smaller or larger lambda and rerun the PGS again. If the yellow plus sign appears at the top margin, you need to consider to include more number of input marks (larger Pm.vect), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates. 
