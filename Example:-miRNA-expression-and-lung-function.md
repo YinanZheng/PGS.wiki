@@ -1,6 +1,6 @@
 ### 1. Prepare the example data
 
->Initiate a folder as your working directory. Download the latest tar.gz package [here](https://github.com/YinanZheng/PGS/releases) to the working directory.
+>Initiate a folder as your working directory.
 
     setwd("Your Working Directory")
 
