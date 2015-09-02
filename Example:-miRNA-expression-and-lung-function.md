@@ -19,17 +19,37 @@ Usually you will have two sets of data at hand: one phenotype/clinical data, one
 
     head(mirna)
 
-"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data has been pre-processed and normalized across sample. It is always required to normalize genomic data before conducting PGS.
+"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data have been pre-processed and normalized across samples. It is always required to normalize genomic data before conducting PGS.
 
     head(pheno)
 
 "pheno" dataset contains phenotype/clinical information of the 120 participants'
 
-FEV1: Forced expiratory volume in 1 second. This is the measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for.
+FEV1: Forced expiratory volume in 1 second. This is one measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for:
+
+pm25: PM2.5, a measure of air pollution; 
+
+gender: Male/Female; 
+
+age: age at blood sample collection; 
+
+bmi: body mass index; 
+
+heat: use of central heating system (Yes = 1/No = 0); 
+
+cigwear: did you smoke during examination day? Yes/No; 
+
+waytime: commute time; 
+
+workhr: how many hours you work per day; 
+
+dewp: dew point; 
+
+temp: temperature.
 
 In this example data, the subject ID is the "SID" column, the "WD" column indicates the two examination days.
 
-It is **NOT** necessary to scale the data, since we want to maintain the interpretability of the results.
+It is **NOT** necessary to scale and center the data, as we want to maintain the interpretability of the results.
 
 >Merge mirna and pheno dataset:
 
@@ -47,7 +67,7 @@ It is **NOT** necessary to scale the data, since we want to maintain the interpr
 
 ### 2. Pre-rank the genomic markers
 
-First we need to determine the rank of the biomarkers. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
+First we need to determine the rank of the biomarkers, from most important/contributive/relevant ones to the least ones. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
 
 In this example we used site-by-site testing, which is also recommended to produce more meaningful results in the end. To account for repeated measures, we can use either Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
 
@@ -68,30 +88,35 @@ In this example we used site-by-site testing, which is also recommended to produ
 
 You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
+If you just want to fit crude model without adjusting any covariates, just drop "COV". But it is recommended to run adjusted model as it helps prioritize more relevant marks.
+
 ###3. Run PGS
 
 >Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
 
->We use LMM pre-ranking results for illustration. You can also try GEE. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
+>We use LMM pre-ranking results for illustration. You can also try GEE pre-ranking results. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
 
     preRank.vect = rownames(prerank_LMM)
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
-    (Pm.vect<-c(seq(30,160,10),166))      # Initiate Pm sequence: Number of top ranking genomic marks
-    (lam.vect<-seq(0.02, 0.5, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
+    (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
+    (lam.vect <- seq(0.02, 0.3, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
 
 >If your computer have multiple cores, it is always recommended to enable parallel option (default). This fitting step takes a while to finish (5-15 minutes).
 
-    PGSfit = PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
+    PGSfit <- PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
 
 >Display the estimation results.
 
     (est <- PGSfit$coefficients)
 
->You can use p-value < 0.05 to define significant results, since PGS circumvents multiple testing issues. From prediction point of view, you can further select predictors with absolute estimates > 0.001
+>You can use p-value < 0.05 directly to define significant results (PGS circumvents multiple testing issues, no need to calculate FDR or q-values). 
 
     subset(est, P < 0.05)
+
+>Because PGS will not throw away non-contributive marks but with return very small coefficients, from prediction point of view, you can further select predictors with absolute coefficients > 0.001.
+
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
 ###4. Plot the cross-validation error grid
