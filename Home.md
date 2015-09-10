@@ -4,11 +4,13 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 ## Function list
 
-**PGS**: Run PGS model
+**BJdata** is used to load and preview PGS built-in example datasets BJmirna and BJlung.
 
-**plotGrid**: Plot cross-validation error grid
+**pgsfit** is used to fit and determine the best results from penalized GEE method across pre-specified tunning parameter grid.
 
-**preRank**: Pre-rank genomic marks. Currently this function enables linear mixed-effect model (LMM) and generalized estimation equation (GEE) method.
+**plotGrid** is used to visualize the cross-validation (CV) error grid using a heat map.
+
+**preRank** is used to fit mixed-effect models or generalize estimation equations across genomic marks and rank by coefficients or statistics.
 
 ##Working examples
 
