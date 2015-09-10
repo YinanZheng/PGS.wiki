@@ -4,91 +4,65 @@
 
     setwd("Your Working Directory")
 
->Load PGS package:
+>Load PGS package (install the package [here](https://github.com/YinanZheng/PGS/releases)):
 
     library(PGS)
+    ?PGS
 
->Load the sample data:
+>Load and preview the built-in sample datasets 'BJmirna' and 'BJlung':
 
-    data(mirna)
-    data(pheno)
+    BJdata()
 
-Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be connected by some identifiers such as subject id/sample id. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)
+Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be connected by some identifiers such as subject ID/sample ID. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)
 
->Take a look at the data:
+>For more information about the two datasets:
 
-    head(mirna)
+    ?BJdata
 
-"mirna" dataset contains 166 whole blood miRNAs expression data for 120 participants. Each participant had two measurements with 2 weeks apart. The miRNA expression data have been pre-processed and normalized across samples. It is always required to normalize genomic data before conducting PGS.
+In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days.
 
-    head(pheno)
+It is **NOT** necessary to scale and center the data, because we want to maintain the interpretability of the results.
 
-"pheno" dataset contains phenotype/clinical information of the 120 participants'
+>Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables.
 
-FEV1: Forced expiratory volume in 1 second. This is one measurement of lung function. The goal is to find the associated miRNAs with lung function. The other variables in lower case column names are potential confounders that we would like to adjust for:
-
-pm25: PM2.5, a measure of air pollution; 
-
-gender: Male/Female; 
-
-age: age at blood sample collection; 
-
-bmi: body mass index; 
-
-heat: use of central heating system (Yes = 1/No = 0); 
-
-cigwear: did you smoke during examination day? Yes/No; 
-
-waytime: commute time; 
-
-workhr: how many hours you work per day; 
-
-dewp: dew point; 
-
-temp: temperature.
-
-In this example data, the subject ID is the "SID" column, the "WD" column indicates the two examination days.
-
-It is **NOT** necessary to scale and center the data, as we want to maintain the interpretability of the results.
+    BJlung$gender = factor(BJlung$gender)
+    BJlung$heat = factor(BJlung$heat)
+    BJlung$cigwear = factor(BJlung$cigwear)
 
 >Merge mirna and pheno dataset:
 
-    DATA <- merge(mirna, pheno, by=c("SID","WD"))
+    BJ_dat <- merge(BJmirna, BJlung, by=c("SID","WD"))
 
 >The data must be sorted by study subject id and multiple measurement indicator:
 
-    DATA <- DATA[with(DATA, order(SID, WD)), ]
-
->Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender" and "cigwear" are binary variables.
-
-    pheno$gender = factor(pheno$gender)
-    pheno$cigwear = factor(pheno$cigwear)
-
-
-### 2. Pre-rank the genomic markers
-
-First we need to determine the rank of the biomarkers, from most important/contributive/relevant ones to the least ones. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by p-values/t-statistics from site-by site statistical testing.
-
-In this example we used site-by-site testing, which is also recommended to produce more meaningful results in the end. To account for repeated measures, we can use either Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
+    BJ_dat <- BJ_dat[with(BJ_dat, order(SID, WD)), ]
 
 >Prepare the data:
 
-    y.vect<-DATA$FEV1       ### Extract dependent variable
-    id.vect<-DATA$SID       ### Extract subjuect id variable to indicate repeated measures
-    M<-DATA[,3:168]         ### Extract microRNA data matrix (row=samples, column=miRNA probes)
-    COV<-DATA[,170:179]     ### Extract covariate data matrix
+    y.vect <- BJ_dat$FEV1       ### Extract dependent variable
+    id.vect <- BJ_dat$SID       ### Extract subject ID variable to indicate repeated measures
+    M <- BJ_dat[,3:168]         ### Extract microRNA data matrix (row=samples, column=miRNA probes)
+    COV <- BJ_dat[,170:179]     ### Extract covariate data matrix
 
->Site-by-site pre-ranking using LMM:
+### 2. Pre-rank the genomic markers
 
-    prerank_LMM = preRank(y.vect, id.vect, M, COV, method = "LMM", parallel = T, write = T)
+First we need to determine the rank of the biomarkers, from most important/contributive/relevant ones to the least ones. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by coefficients/p-values/t-statistics from site-by site testing.
+
+In this example we used site-by-site testing, which is recommended to produce more meaningful results in the downstream PGS. To account for repeated measures, we can use either Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
+
+>Site-by-site pre-ranking using LMM (default) and rank the miRNAs by absolute value of coefficients (default):
+
+    prerank_LMM = preRank(y.vect, id.vect, M, COV)
 
 >Site-by-site pre-ranking using GEE:
 
-    prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE", parallel = T, write = T)
+    prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE")
 
-You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
+1) You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
-If you just want to fit crude model without adjusting any covariates, just drop "COV". But it is recommended to run adjusted model as it helps prioritize more relevant marks.
+2) If you just want to fit crude model without adjusting any covariates, just drop "COV". But it is recommended to run adjusted model as it helps prioritize more relevant genomic marks.
+
+3) If you want to keep the detailed site-by-site testing results, add "write = T". preRank will export the results to a CSV file to your working directory.
 
 ###3. Run PGS
 
@@ -96,7 +70,7 @@ If you just want to fit crude model without adjusting any covariates, just drop 
 
 >We use LMM pre-ranking results for illustration. You can also try GEE pre-ranking results. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
 
-    preRank.vect = rownames(prerank_LMM)
+    preRank.vect = prerank_LMM
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
