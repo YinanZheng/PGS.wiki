@@ -1,1 +1,1 @@
-The help document of PGS package is coming soon.
+For more information about PGS, please check the help documentation (type "help(PGS)", or "?PGS" in R session)
