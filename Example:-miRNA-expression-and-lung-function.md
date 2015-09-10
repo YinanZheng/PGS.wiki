@@ -79,7 +79,7 @@ In this example we used site-by-site testing, which is recommended to produce mo
 
 >If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
 
-    PGSfit <- PGS(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
+    PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
 
 >Display the estimation results.
 
