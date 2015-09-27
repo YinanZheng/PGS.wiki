@@ -87,7 +87,7 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
     subset(est, P < 0.05)
 
->Because PGS will not throw away non-contributive marks but with return very small coefficients, you can further select predictors with absolute coefficients > 0.001.
+>Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but with return very small coefficients, in this example, you can further select predictors with absolute coefficients > 0.001.
 
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
