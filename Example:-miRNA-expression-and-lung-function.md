@@ -64,9 +64,16 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
 ###3. Run PGS
 
->Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data).
+>Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data). PGS will report the information and put on hold for your confirmation to continue PGS by dropping the observations with missing value:
 
->We use LMM pre-ranking results for illustration. You can also try GEE pre-ranking results. We only need the ordered list of miRNA IDs. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
+    >PGSfit = pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
+    >Missing value check...
+    >Missing value(s) exist in Dependent variable & Genomic data matrix. ID = 13,2. Any observation(s) with missing  value(s) will be dropped.
+    >Do you want to continue? (y/n)
+
+> Type "y" will continue to run PGS. Type "n" will stop PGS.
+
+>We use LMM pre-ranking results for illustration. You can also try GEE pre-ranking results. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
 
     preRank.vect = prerank_LMM
 
@@ -75,7 +82,7 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
     (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
     (lam.vect <- seq(0.02, 0.12, 0.01))      # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-10 minutes).
 
     PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
 
