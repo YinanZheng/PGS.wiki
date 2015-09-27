@@ -46,9 +46,7 @@ It is **NOT** necessary to scale and center the data, because we want to maintai
 
 ### 2. Pre-rank the genomic markers
 
-First we need to determine the rank of the biomarkers, from most important/contributive/relevant ones to the least ones. This can be done by various ways. For example, you can rank by correlation with outcomes, or rank by coefficients/p-values/t-statistics from site-by site testing.
-
-In this example we used site-by-site testing, which is recommended to produce more meaningful results in the downstream PGS. To account for repeated measures, we can use either Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
+First we need to determine the rank of the biomarkers, from most relevant ones to the least ones. In PGS package, preRank function can facilitate this step. To account for repeated measures, preRank provides two approaches: Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
 
 >Site-by-site pre-ranking using LMM (default) and rank the miRNAs by absolute value of coefficients (default):
 
@@ -58,11 +56,11 @@ In this example we used site-by-site testing, which is recommended to produce mo
 
     prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE")
 
-1) You don't have to worry about the factor variables involved in model fitting. The function will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
+1) For categorical/binary variables, preRank will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
 
-2) If you just want to fit crude model without adjusting any covariates, just drop "COV". But it is recommended to run adjusted model as it helps prioritize more relevant genomic marks.
+2) If you just want to fit crude model without adjusting any covariates, just drop "COV", which is optional. But it is recommended to run adjusted model as it helps prioritize more relevant genomic marks.
 
-3) If you want to keep the detailed site-by-site testing results, add "write = T". preRank will export the results to a CSV file to your working directory.
+3) If you want to keep the detailed site-by-site testing results for later use, add parameter "write = T" in the function. preRank will export the results to a CSV file to current working directory.
 
 ###3. Run PGS
 
@@ -75,7 +73,7 @@ In this example we used site-by-site testing, which is recommended to produce mo
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
     (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
-    (lam.vect <- seq(0.02, 0.3, 0.02))      # Initiate lambda sequence: Penalty parameter of PGEE
+    (lam.vect <- seq(0.02, 0.12, 0.01))      # Initiate lambda sequence: Penalty parameter of PGEE
 
 >If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
 
