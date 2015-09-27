@@ -10,7 +10,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 **plotGrid** is used to visualize the cross-validation (CV) error grid using a heat map.
 
-**preRank** is used to fit mixed-effect models or generalize estimation equations across genomic marks and rank by coefficients or statistics.
+**preRank** is used to fit mixed-effect models or generalize estimation equations across genomic marks and rank by p-values
 
 ##Working examples
 
