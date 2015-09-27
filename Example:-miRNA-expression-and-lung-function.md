@@ -91,6 +91,8 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
+> The result matrix contains eight columns: estimate of each marks (Estimate), standard error (Std.err), z-statistics (z), P-value (P), 95% confident interval lower bound and upper bound (CI95.lower & CI95.upper), mean of each marks used to center the data (center), standard deviation of each marks used to scale the data (scale).
+
 ###4. Plot the cross-validation error grid
 
     plotGrid(PGSfit)
