@@ -21,9 +21,9 @@ Usually you will have two sets of data at hand: one phenotype/clinical data, one
 
 In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days (repeated measurements).
 
-PGS will center and scale the genomic data automatically before model fitting. It is **NOT** necessary to center and scale the covariates.
+The miRNA data has been cleaned and normalized. You should always preprocess your genomic data before running PGS. PGS will center and scale the genomic data automatically before model fitting. It is **NOT** necessary to center and scale the covariates.
 
->Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables.
+>Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables denoted by character strings.
 
     BJlung$gender = factor(BJlung$gender)
     BJlung$heat = factor(BJlung$heat)
