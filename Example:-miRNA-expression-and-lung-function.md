@@ -48,7 +48,7 @@ It is **NOT** necessary to scale and center the data, because we want to maintai
 
 First we need to determine the rank of the biomarkers, from most relevant ones to the least ones. In PGS package, preRank function can facilitate this step. To account for repeated measures, preRank provides two approaches: Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
 
->Site-by-site pre-ranking using LMM (default) and rank the miRNAs by absolute value of coefficients (default):
+>Site-by-site pre-ranking using LMM (default) and rank the miRNAs by p-values:
 
     prerank_LMM = preRank(y.vect, id.vect, M, COV)
 
@@ -56,15 +56,15 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
     prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE")
 
-1) For categorical/binary variables, preRank will create dummy variables automatically for you, as long as you make them in "factor" class before you insert them in the function.
+1) For categorical/binary variables, preRank will automatically create dummy variables, as long as they are in "factor" class.
 
 2) If you just want to fit crude model without adjusting any covariates, just drop "COV", which is optional. But it is recommended to run adjusted model as it helps prioritize more relevant genomic marks.
 
-3) If you want to keep the detailed site-by-site testing results for later use, add parameter "write = T" in the function. preRank will export the results to a CSV file to current working directory.
+3) If you want to keep the detailed site-by-site testing results, add parameter "write = T" in the function. preRank will export the results to a CSV file to current working directory.
 
 ###3. Run PGS
 
->Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data). PGS will report the information and put on hold for your confirmation to continue PGS by dropping the observations with missing value:
+>Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data). PGS will report missing information and put on hold for user's choice to continue PGS by dropping the observations with missing value or stop PGS. For example:
 
     >PGSfit = pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
     >Missing value check...
@@ -73,28 +73,24 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
 > Type "y" will continue to run PGS. Type "n" will stop PGS.
 
->We use LMM pre-ranking results for illustration. You can also try GEE pre-ranking results. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
+>We recommend LMM pre-ranking method as it is more efficient and stable based on our experiences. You can also try GEE pre-ranking results. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
 
     preRank.vect = prerank_LMM
 
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
     (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
-    (lam.vect <- seq(0.02, 0.12, 0.01))      # Initiate lambda sequence: Penalty parameter of PGEE
+    (lam.vect <- seq(0.05, 0.1, 0.005))      # Initiate lambda sequence: Penalty parameter of PGEE
 
 >If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-10 minutes).
 
-    PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
+    PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 1)
 
 >Display the estimation results.
 
     (est <- PGSfit$coefficients)
 
->You can use p-value < 0.05 directly to define significant results (PGS circumvents multiple testing issues, no need to calculate FDR or q-values). 
-
-    subset(est, P < 0.05)
-
->Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but with return very small coefficients, in this example, you can further select predictors with absolute coefficients > 0.001.
+>Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but with return very small coefficients, in this example, you can select predictors with absolute estimates > 0.001. You can use p-value < 0.05 directly to define significant results because penalized model circumvents multiple testing issues. No need to calculate FDR or q-values. 
 
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
