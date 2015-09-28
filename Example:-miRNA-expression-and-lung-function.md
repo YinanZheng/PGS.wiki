@@ -13,15 +13,15 @@
 
     BJdata()
 
-Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be connected by some identifiers such as subject ID/sample ID. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)
+Usually you will have two sets of data at hand: one phenotype/clinical data, one genomic data. Two datasets should be linked by identifiers such as subject ID/sample ID. You should first correctly merge the phenotype/clinical data with the genomic data. It is easier to merge only necessary phenotype/clinical variables as long as you think they are potential confounders (such as age, gender, sex, etc.)
 
 >For more information about the two datasets:
 
     ?BJdata
 
-In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days.
+In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days (repeated measurements).
 
-It is **NOT** necessary to scale and center the data, because we want to maintain the interpretability of the results.
+PGS will center and scale the genomic data automatically before model fitting. It is **NOT** necessary to center and scale the covariates.
 
 >Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables.
 
