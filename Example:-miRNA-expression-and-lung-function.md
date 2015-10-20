@@ -90,7 +90,7 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
     (est <- PGSfit$coefficients)
 
->Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but with return very small coefficients, in this example, you can select predictors with absolute estimates > 0.001. You can use p-value < 0.05 directly to define significant results because penalized model circumvents multiple testing issues. No need to calculate FDR or q-values. 
+>Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but return very small coefficients, in this example, you can select predictors with absolute estimates > 0.001. You can use p-value < 0.05 directly to define significant results because penalized model circumvents multiple testing issues. No need to calculate FDR or q-values. 
 
     subset(est, abs(Estimate) > 0.001 & P < 0.05)
 
