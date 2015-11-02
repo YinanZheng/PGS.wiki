@@ -90,12 +90,12 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
     (est <- PGSfit$coefficients)
 
->Because the estimation of penalized GEE is based on Newton-Raphson method, PGS will not throw away non-contributive marks but return very small coefficients. From PGS v0.1.3, permutation test is added to assist variable selection. Specifically, y.vect is permuted for 101 times (odd number to avoid ties) under the best Pm and lambda achieved. If the proportion of obtaining the observed estimate (beta) at least as extreme as the ones that were from permutation is less than 5%, this variable is very likely to be informative. Therefore, you can filter out the informative variables using column "p.select". If you want to make statistical inference, you can also use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison because penalized model circumvents multiple testing issues.
+>Because the estimation of penalized GEE is utilizing Newton-Raphson method, PGS will not throw away non-informative (i.e. true beta 0) marks but return very small coefficients. From PGS v0.1.3 and after version, permutation test is added in "pgsfit" function to assist variable selection. Specifically, y.vect is permuted for 101 times (using odd number to avoid ties) under the best Pm and lambda achieved based on the grid. For each variable, if the proportion of obtaining the observed estimate (beta) at least as extreme as the ones that are from permutation is less than 5%, then this variable is very likely to be an informative one. You can filter out the informative variables using p.select < 0.05. If you would like to make statistical inference, you can further use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison because penalized model circumvents multiple testing issues.
 
-    # Select informative variables
+    _# Select informative variables_
     subset(est, p.select < 0.05)
 
-    # Select informative and significant variables
+    _# Select informative and significant variables_
     subset(est, p.select < 0.05 & P < 0.05)
 
 > The result matrix contains eight columns: estimate of each marks (Estimate), standard error (Std.err), z-statistics (z), P-value (P), 95% confident interval lower bound and upper bound (CI95.lower & CI95.upper), mean of each marks used to center the data (center), standard deviation of each marks used to scale the data (scale).
