@@ -4,7 +4,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 ## Key features:
 1. PGS can handle ultra-high dimensional data with multiple measures. 
-2. Like ordinary GEE (generalized equation estimation) method, PGS is commonly used to analyze longitudinal data when the population-average effect is of interest.
+2. Like ordinary GEE (generalized estimating equation) method, PGS is commonly used to analyze longitudinal data when the population-average effect is of interest.
 2. PGS circumvents multiple comparison issues and allows user to identify out more informative and biological meaningful markers in the data.
 
 ## Function list
