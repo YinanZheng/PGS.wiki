@@ -80,9 +80,9 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 >Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
 
     (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
-    (lam.vect <- seq(0.05, 0.1, 0.005))      # Initiate lambda sequence: Penalty parameter of PGEE
+    (lam.vect <- exp(-seq(2,3.5, length = 30)))     # Initiate lambda sequence: Penalty parameter of PGEE
 
->If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-10 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
 
     PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 1)
 
@@ -108,4 +108,4 @@ First we need to determine the rank of the biomarkers, from most relevant ones t
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example%20Plot.png)
 
-The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The smaller white plus signs indicate the best model under the Pm. The bigger yellow plus sign represents the combination of lambda and number of top miRNAs of the best model you just got (PGSfit). If there is any plus sign appears at the leftmost or rightmost margin, you need to consider include smaller or larger lambda and rerun the PGS again. If the yellow plus sign appears at the top margin, you need to consider to include more number of input marks (larger Pm.vect), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates. 
+The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The numbers in the blocks indicate cross-validation error of the best model. The yellow number represents the combination of lambda and number of top miRNAs of the best converged model, which is reliable. The red numbers indicates the results are not converged and should be treated carefully -- usually including too many unrelated variables (large Pm) may lead to non-converged results. If all numbers are red, you may want to try smaller Pm. If the yellow numbers appears at the leftmost or rightmost margin, you may want to include smaller or larger lambda and rerun the PGS again. If the yellow number appears at the top margin, you need to consider to include more number of input marks (larger Pm), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates -- PGS will automatically trim the exceeded Pm to the limit for you.
