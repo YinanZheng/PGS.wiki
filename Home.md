@@ -13,9 +13,9 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 
 **pgsfit** is used to fit and determine the best results from penalized GEE method across pre-specified tunning parameter grid.
 
-**plotGrid** is used to visualize the cross-validation (CV) error grid using a heat map.
+**plotGrid** is used to visualize the cross-validation (CV) error grid using a heat map for diagnosis purpose.
 
-**preRank** is used to fit mixed-effect models or generalize estimation equations across genomic marks and rank by p-values
+**preRank** is used to fit mixed-effect models or generalize estimation equations or simple/multiple linear regression (if no repeated measures detected or specified) across genomic marks, ranked by p-values
 
 ##Working examples
 
