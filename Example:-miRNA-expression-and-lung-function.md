@@ -22,6 +22,7 @@ Usually you will have two sets of data at hand: one phenotype/clinical data, one
 In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days (repeated measurements).
 
 The miRNA data has been cleaned and normalized. You should always preprocess your genomic data before running PGS. PGS will center and scale the genomic data automatically before model fitting, then beta estimates will be turned back to original scale.
+
 >Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables denoted by character strings.
 
     BJlung$gender = factor(BJlung$gender)
@@ -61,7 +62,7 @@ First we need to determine the rank of the miRNAs to prioritize the most importa
 
 3) If you want to keep the detailed sure independent screening results, add parameter "write = T" in the function. sis will export the coefficient estimates and testing results to a CSV file to current working directory.
 
->We recommend LMM screening as it is less likely to select false positive variables an hence PGS based on that will be more stable. You can also try GEE screening for comparison if the high-dimensional data structure is unknown. Please make sure all the input variables names (or IDs) can be found in the column names of the high-dimensional dataset (M).
+4) We recommend LMM screening as it is less likely to select false positive variables an hence PGS based on that will be more stable. You can also try GEE screening for comparison if the high-dimensional data structure is unknown. Please make sure all the input variables names (or IDs) can be found in the column names of the high-dimensional dataset (M).
 
 >Display screening summary results:
 
@@ -71,9 +72,9 @@ First we need to determine the rank of the miRNAs to prioritize the most importa
 
 >Plot sure independent screening diagnosis plot:
 
->Left panel shows the histogram of raw p-values from screening. Right panel shows the Q-Q plot of -log10(p-values).
-
     plot(sis_LMM)
+
+Left panel shows the histogram of raw p-values from screening. Right panel shows the Q-Q plot of -log10(p-values).
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example_SIS.png)
 
@@ -92,7 +93,7 @@ First we need to determine the rank of the miRNAs to prioritize the most importa
 
 > Type "y" will continue to run PGS. Type "n" will stop PGS.
 
->If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. For illustration purpose, we will do a comprehensive search. This fitting step takes a while (5-15 minutes).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. For illustration purpose, we will do a comprehensive search, therefore this fitting step takes a while (5-15 minutes).
 
     PGSfit = pgsfit(y.vect, id.vect, M, COV, sis_LMM_par, lambda.lim = c(3,5), pm.n = 14, pm.max = 140, seed = 1)
 
@@ -110,16 +111,14 @@ First we need to determine the rank of the miRNAs to prioritize the most importa
 
 ![](https://github.com/YinanZheng/PGS/blob/master/image/Example_PGS.png)
 
-You can use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison.
+> You can use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison.
 
+    coef(PGSfit)
 
+> coef method will retrive the nonzero significant (p<0.05) results.
 
-###4. Plot the cross-validation error grid
+1) The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The numbers in the blocks indicate cross-validation error of the best model. The yellow number represents the combination of lambda and number of top miRNAs of the best converged model, which is reliable. 
 
-    plotGrid(PGSfit)
+2) The red numbers indicates the results are not converged and should be treated carefully -- usually including too many unrelated variables (large Pm) may lead to non-converged results (such as Pm > 120 in Beijing study). If all numbers are red, you may want to try smaller Pm. If the yellow numbers appears at the leftmost or rightmost margin, you may want to include smaller or larger lambda and rerun the PGS again. If the yellow number appears at the top margin, you need to consider to include more number of input marks (larger Pm), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates -- PGS will automatically trim the exceeded Pm to the limit for you.
 
->You should be be able to see a plot like this:
-
-![](https://github.com/YinanZheng/PGS/blob/master/image/Example%20Plot.png)
-
-The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The numbers in the blocks indicate cross-validation error of the best model. The yellow number represents the combination of lambda and number of top miRNAs of the best converged model, which is reliable. The red numbers indicates the results are not converged and should be treated carefully -- usually including too many unrelated variables (large Pm) may lead to non-converged results. If all numbers are red, you may want to try smaller Pm. If the yellow numbers appears at the leftmost or rightmost margin, you may want to include smaller or larger lambda and rerun the PGS again. If the yellow number appears at the top margin, you need to consider to include more number of input marks (larger Pm), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates -- PGS will automatically trim the exceeded Pm to the limit for you.
+3) The two columns in the rightmost columns show the number of variables with p-value < 0.05 and non-zero variables selected. Usually the number of non-zero variables can increase when Pm increases, whereas the number of significant variables may reach a stable number (indicating no more true variables to be collected)
