@@ -117,7 +117,7 @@ Left panel shows the histogram of raw p-values from screening. Right panel shows
 
 > coef method will retrive the nonzero significant (p<0.05) results.
 
-1) The purple blocks visualize the cross-validation error for each combination of Pm and lambda. The darker block, the smaller cross-validation error. The numbers in the blocks indicate cross-validation error of the best model. The yellow number represents the combination of lambda and number of top miRNAs of the best converged model, which is reliable. 
+1) The purple blocks visualize the CV error (times by 10) for each combinations of Pm and lambda. The darker block, the smaller CV error. The numbers in the blocks indicate CV error of the best model of that Pm level. The yellow number represents the combination of lambda and number of top miRNAs of the best converged model.
 
 2) The red numbers indicates the results are not converged and should be treated carefully -- usually including too many unrelated variables (large Pm) may lead to non-converged results (such as Pm > 120 in Beijing study). If all numbers are red, you may want to try smaller Pm. If the yellow numbers appears at the leftmost or rightmost margin, you may want to include smaller or larger lambda and rerun the PGS again. If the yellow number appears at the top margin, you need to consider to include more number of input marks (larger Pm), unless the number reaches PGS's limit, i.e., the total number of observations minus numbers of covariates -- PGS will automatically trim the exceeded Pm to the limit for you.
 
