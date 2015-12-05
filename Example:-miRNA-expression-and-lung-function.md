@@ -21,8 +21,7 @@ Usually you will have two sets of data at hand: one phenotype/clinical data, one
 
 In this example data, the subject ID is the "SID" column, the "WD" column specifies the two examination days (repeated measurements).
 
-The miRNA data has been cleaned and normalized. You should always preprocess your genomic data before running PGS. PGS will center and scale the genomic data automatically before model fitting. It is **NOT** necessary to center and scale the covariates.
-
+The miRNA data has been cleaned and normalized. You should always preprocess your genomic data before running PGS. PGS will center and scale the genomic data automatically before model fitting, then beta estimates will be turned back to original scale.
 >Make sure the binary/categorical/ordinal variables are in "factor" class. In this example, "gender", "heat", and "cigwear" are binary variables denoted by character strings.
 
     BJlung$gender = factor(BJlung$gender)
@@ -44,61 +43,76 @@ The miRNA data has been cleaned and normalized. You should always preprocess you
     M <- BJ_dat[,3:168]         ### Extract microRNA data matrix (row=samples, column=miRNA probes)
     COV <- BJ_dat[,170:179]     ### Extract covariate data matrix
 
-### 2. Pre-rank the genomic markers
+### 2. Sure independent screening
 
-First we need to determine the rank of the biomarkers, from most relevant ones to the least ones. In PGS package, preRank function can facilitate this step. To account for repeated measures, preRank provides two approaches: Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE).
+First we need to determine the rank of the miRNAs to prioritize the most important ones rather than the majority noise miRNAs. In PGS package, sis function can facilitate this step. To account for repeated measures, sis provides two approaches: Linear Mixed-effect Model (LMM) or Generalized Estimation Equation (GEE). sis also supports single measures using simple/multiple linear regression.
 
->Site-by-site pre-ranking using LMM (default) and rank the miRNAs by p-values:
+>Sure independent screening using LMM (default) and rank the miRNAs by p-values:
 
-    prerank_LMM = preRank(y.vect, id.vect, M, COV)
+    sis_LMM = sis(y.vect, id.vect, M, COV)
 
->Site-by-site pre-ranking using GEE:
+>Sure independent screening using GEE:
 
-    prerank_GEE = preRank(y.vect, id.vect, M, COV, method = "GEE")
+    sis_GEE = sis(y.vect, id.vect, M, COV, method = "GEE")
 
-1) For categorical/binary variables, preRank will automatically create dummy variables, as long as they are in "factor" class.
+1) For categorical/binary variables, sis will automatically create dummy variables, as long as they are in "factor" class.
 
-2) If you just want to fit crude model without adjusting any covariates, just drop "COV", which is optional. But it is recommended to run adjusted model as it helps prioritize more relevant genomic marks.
+2) If you just want to fit crude model without adjusting any covariates, just drop "COV", which is optional. But it is recommended to run adjusted model as it helps identify more useful biomarkers.
 
-3) If you want to keep the detailed site-by-site testing results, add parameter "write = T" in the function. preRank will export the results to a CSV file to current working directory.
+3) If you want to keep the detailed sure independent screening results, add parameter "write = T" in the function. sis will export the coefficient estimates and testing results to a CSV file to current working directory.
+
+>We recommend LMM screening as it is less likely to select false positive variables an hence PGS based on that will be more stable. You can also try GEE screening for comparison if the high-dimensional data structure is unknown. Please make sure all the input variables names (or IDs) can be found in the column names of the high-dimensional dataset (M).
+
+>Display screening summary results:
+
+    sis_LMM
+    >A total of 166 marks were tested using LMM. 
+    >1 marks with BH.FDR < 0.05
+
+>Plot sure independent screening diagnosis plot:
+
+>Left panel shows the histogram of raw p-values from screening. Right panel shows the Q-Q plot of -log10(p-values).
+
+    plot(sis_LMM)
+
+![](https://github.com/YinanZheng/PGS/blob/master/image/Example_SIS.png)
+
+>Extract the coefficient estimates and testing results from screening:
+
+    head(coef(sis_LMM))
 
 ###3. Run PGS
 
 >Please note that every sample/participant/individual must have non-missing measures. PGS will drop any observations with at least one missing value (across genomic data and phenotype data). PGS will report missing information and put on hold for user's choice to continue PGS by dropping the observations with missing value or stop PGS. For example:
 
-    >PGSfit = pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 2015)
+    >PGSfit = pgsfit(y.vect, id.vect, M, COV, sis_LMM, seed = 1)
     >Missing value check...
     >Missing value(s) exist in Dependent variable & Genomic data matrix. ID = 13,2. Any observation(s) with missing  value(s) will be dropped.
     >Do you want to continue? (y/n)
 
 > Type "y" will continue to run PGS. Type "n" will stop PGS.
 
->We recommend LMM pre-ranking method as it is more efficient and stable based on our experiences. You can also try GEE pre-ranking results. Please make sure all the input genomic mark id can be found in the column names of the genomic dataset (M).
+>If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. For illustration purpose, we will do a comprehensive search. This fitting step takes a while (5-15 minutes).
 
-    preRank.vect = prerank_LMM
+    PGSfit = pgsfit(y.vect, id.vect, M, COV, sis_LMM_par, lambda.lim = c(3,5), pm.n = 14, pm.max = 140, seed = 1)
 
->Specify the vectors of tuning parameter Pm (number of top pre-ranked genomic marks) and lambda (penalization parameter)
-
-    (Pm.vect <- seq(10,160,10))      # Initiate Pm sequence: Number of top ranking genomic marks
-    (lam.vect <- exp(-seq(2,3.5, length = 30)))     # Initiate lambda sequence: Penalty parameter of PGEE
-
->If your computer have multiple cores, it is always recommended to enable parallel option (default). Drop "COV" argument if you want to fit unadjusted model. This fitting step takes a while (5-15 minutes).
-
-    PGSfit <- pgsfit(y.vect, id.vect, M, COV, preRank.vect, Pm.vect, lam.vect, seed = 1)
+>Here, lambda.lim = c(3,5) confines the limit of changing lambda for PGS to tune lambda. The lambda sequence is generated by exp(-seq(lambda.lim[1], lambda.lim[2], length = lambda.n)). lambda.n specifies how many lambda to search. It is not recommended to use a number less than 30 (default); both pm.n = 14 and pm.max = 140 specify the searching range of top Pm variables. Specifically, PGS will search starting from top 10, top20, top30, ... , to top 140 variables (default is 10 levels and max Pm = n/log10(n), where n is the total number of observations).
 
 >Display the estimation results.
 
-    (est <- PGSfit$coefficients)
+    PGSfit
+    >Warning: smallest error achieved at Pm = 140 and -ln(lambda) = 4.52 but PGS did not converge within 50 iternations   (convergence error = 3.48454752804026e-05 > the preset threshold: 1e-05 . PGS will continue searching among the converged results.
+    >The best selection results achieved using top 110 marks with -ln(lambda) = 4.31 
 
-> The result matrix contains nine columns: estimate of each marks (Estimate), standard error (Std.err), z-statistics (z), P-value (P), 95% confident interval lower bound and upper bound (CI95.lower & CI95.upper), mean of each marks used to center the data (center), standard deviation of each marks used to scale the data (scale), and permutation P-value for variable selection (p.select).
+> Here we can see PGS threw a warning. The best results in terms of smallest cross-validation (CV) error can be achieved at Pm = 140 and -ln(lambda) = 4.52. However this result is not converged. Thus PGS continued to search and found the smallest CV error among converged results. We can use the diagnosis plot to have a better understanding of the grid search results:
 
->Because the estimation of penalized GEE is utilizing Newton-Raphson method, PGS will not throw away non-informative (i.e. true beta 0) marks but return very small coefficients. From PGS v0.1.3 and later version, permutation test is added in "pgsfit" function to assist variable selection. Specifically, y.vect is permuted for 101 times (using odd number to avoid ties) under the best Pm and lambda achieved based on the grid. For each variable, if the proportion of obtaining the observed estimate (beta) at least as extreme as the ones that are from permutation is less than 5%, then this variable is very likely to be an informative one. You can filter out the informative variables using p.select < 0.05. If you would like to make statistical inference, you can further use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison because penalized model circumvents multiple testing issues.
+    plot(PGSfit)
 
-    # Select informative variables
-    subset(est, p.select < 0.05)
+![](https://github.com/YinanZheng/PGS/blob/master/image/Example_PGS.png)
 
-    # Select informative and significant variables
-    subset(est, p.select < 0.05 & P < 0.05)
+You can use p-value < 0.05 to define significant results. There is no need to adjust for multiple comparison.
+
+
 
 ###4. Plot the cross-validation error grid
 
