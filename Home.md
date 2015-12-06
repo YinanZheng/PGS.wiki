@@ -8,7 +8,7 @@ This is a R package for penalized GEE model with grid search ([Zheng et al., Bio
 2. PGS is useful in variable selection, outcome prediction, and association testing. 
 3. Like ordinary GEE (generalized estimating equation) method, PGS is commonly used to analyze longitudinal data when the population-average effect is of interest.
 4. PGS circumvents multiple comparison issues and allows user to identify more informative and meaningful markers in the data.
-5. In genomic association studies, PGS offers much higher statistical power than GWAS (Genome-wide association studies), especially when sample size is small.
+5. PGS offers much higher statistical power than GWAS (Genome-wide association studies), especially when sample size is small.
 6. PGS can also handle single measurement data, providing comparable sensitivity and estimates accuracy with LASSO and elastic net method but with higher specificity. 
 
 ## Function list
