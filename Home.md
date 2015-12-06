@@ -3,9 +3,13 @@
 This is a R package for penalized GEE model with grid search ([Zheng et al., Bioinformatics, 2014](http://www.ncbi.nlm.nih.gov/pubmed/24947752)). This package is designed for association study of high-dimensional/ultra-high dimensional genomic data (SNP, methylation, RNA expression, etc.) with repeated (>=2) measures (compatible with single measurement). The outcome should be a continuous variable.
 
 ## Key features:
-1. PGS can handle ultra-high dimensional data with multiple measures. 
-2. Like ordinary GEE (generalized estimating equation) method, PGS is commonly used to analyze longitudinal data when the population-average effect is of interest.
-2. PGS circumvents multiple comparison issues and allows user to identify out more informative and biological meaningful markers in the data.
+1. PGS can handle ultra-high dimensional data with multiple measures.
+2. PGS is stable and accurate when variables are correlated (e.g. SNP data, methylation data, gene expression data, etc.)
+2. PGS is useful in variable selection, outcome prediction, and association testing. 
+3. Like ordinary GEE (generalized estimating equation) method, PGS is commonly used to analyze longitudinal data when the population-average effect is of interest.
+4. PGS circumvents multiple comparison issues and allows user to identify more informative and meaningful markers in the data.
+5. In genomic association studies, PGS offers much higher statistical power than GWAS (Genome-wide association studies), especially when sample size is small.
+6. PGS can also handle single measurement data, providing comparable sensitivity and estimates accuracy with LASSO and elastic net method but with higher specificity. 
 
 ## Function list
 
