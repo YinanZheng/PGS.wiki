@@ -1,6 +1,6 @@
 # **PGS**
 
-This is a R package for penalized GEE model with grid search ([Zheng et al., Bioinformatics, 2014](http://www.ncbi.nlm.nih.gov/pubmed/24947752)). This package is designed for association study of high-dimensional/ultra-high dimensional genomic data (SNP, methylation, RNA expression, etc.) with repeated (>=2) measures (compatible with single measurement). Currently PGS only support a continuous dependent variable. Logistic regression version of PGS will be added soon.
+This is a R package for penalized GEE model with grid search ([Zheng et al., Bioinformatics, 2014](http://www.ncbi.nlm.nih.gov/pubmed/24947752)). This package is designed for study of high-dimensional/ultra-high dimensional data (e.g. SNP, methylation, RNA expression, etc.) with repeated (>=2) measures (compatible with single measurement). Currently PGS only support a continuous dependent variable. Logistic regression version of PGS will be added soon.
 
 ## Key features:
 1. PGS can handle ultra-high dimensional data with multiple measures.
